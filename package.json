@@ -1,0 +1,15 @@
+{
+  "name": "api-automation-framework",
+  "version": "1.0.0",
+  "description": "Postman + Newman API automation framework",
+  "scripts": {
+    "test": "newman run postman/collections/SampleAPI.postman_collection.json -e postman/environments/QA.postman_environment.json -r cli",
+    "test:dev": "newman run postman/collections/SampleAPI.postman_collection.json -e postman/environments/Dev.postman_environment.json -r cli",
+    "test:data": "newman run postman/collections/SampleAPI.postman_collection.json -e postman/environments/QA.postman_environment.json -d postman/data/users.csv -r cli",
+    "test:report": "newman run postman/collections/SampleAPI.postman_collection.json -e postman/environments/QA.postman_environment.json -d postman/data/users.csv -r cli,htmlextra,junit --reporter-htmlextra-export postman/reports/report.html --reporter-junit-export postman/reports/report.xml"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
